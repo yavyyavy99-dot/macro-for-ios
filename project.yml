@@ -1,0 +1,61 @@
+name: SystemRun
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+
+targets:
+  SystemRun:
+    type: application
+    platform: iOS
+    sources:
+      - path: SystemRunApp.swift
+      - path: ContentView.swift
+      - path: SharedStore.swift
+    dependencies:
+      - target: SystemRunKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.SystemRun
+        PRODUCT_NAME: SystemRun
+        INFOPLIST_KEY_CFBundleDisplayName: "System.Run"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+
+  SystemRunKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardViewController.swift
+      - path: KeyboardRootView.swift
+      - path: SharedStore.swift
+    info:
+      path: Keyboard-Info.plist
+      properties:
+        CFBundleDisplayName: "System.Run"
+        NSExtension:
+          NSExtensionAttributes:
+            IsASCIICapable: true
+            PrimaryLanguage: "en-US"
+            RequestsOpenAccess: true
+          NSExtensionPointIdentifier: "com.apple.keyboard-service"
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).KeyboardViewController"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.SystemRun.Keyboard
+        PRODUCT_NAME: SystemRunKeyboard
+        CODE_SIGN_ENTITLEMENTS: Keyboard.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
